@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&family=DM+Serif+Text:ital@0;1&display=swap');
+@import "tailwindcss";
+
+
+:root{
+  --survey-bg-base:   #f5f0e6;
+  --survey-bg-card:   #faf6f1;
+  --survey-border:    #d9c8b4;
+  --survey-text:      #4b3f33;
+  --survey-heading:   #3a2f28;
+  --survey-brand:     #a67c52;
+  --survey-brand-hov: #8b6540;
+  --survey-subtle:    #f0e6da;
+  --survey-ph:        #b8895a;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--survey-bg-base);
+  color: var(--survey-text);
+}
+
+
+body { font-family: 'Kanit', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+:lang(en) { font-family: 'DM Serif Text', serif; }
+
+@import "./styles/components.css";

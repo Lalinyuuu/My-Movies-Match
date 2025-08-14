@@ -1,0 +1,173 @@
+@layer components {
+
+  .survey_screen_center {
+    @apply min-h-dvh grid place-items-center p-4;
+    background: var(--survey-bg-base);
+    color: var(--survey-text);
+  }
+
+  .survey_page_card {
+    @apply w-full max-w-[42rem] mx-auto my-10 p-10 border rounded-2xl;
+    border-color: var(--survey-border);
+    background: var(--survey-bg-card);
+    /* ให้เงาตรงกับของเดิม */
+    box-shadow: 0 8px 20px rgba(0,0,0,.06);
+  }
+  @media (min-width: 768px) {
+    .survey_page_card { @apply my-16; }
+  }
+
+
+  .survey_heading_title {
+  
+    font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.25rem);
+    letter-spacing: -0.01em;
+    color: var(--survey-heading);
+    @apply font-bold mb-4;
+  }
+
+  .survey_subheading_text {
+    color: color-mix(in oklab, var(--survey-text), #000 20%);
+    @apply text-base mt-1 mb-6;
+  }
+
+  .survey_text_main { color: var(--survey-text); }
+
+  .survey_text_error {
+    @apply text-red-600 font-semibold text-sm;
+  }
+
+  .survey_block_space_sm { @apply mb-2; }
+  .survey_block_space_md { @apply mb-4; }
+  .survey_block_space_lg { @apply mb-6; }
+
+  .survey_grid_2 {
+    @apply grid gap-5;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .survey_grid_2 { grid-template-columns: 1fr 1fr; }
+  }
+
+
+  .survey_field_group { @apply mb-5; }
+
+  .survey_section_label {
+    @apply block font-semibold;
+    font-size: .95rem;
+    color: var(--survey-text);
+    margin-bottom: .375rem; 
+  }
+
+  .survey_input_field,
+  .survey_textarea_field {
+    @apply w-full rounded-xl px-4 py-3 text-base border transition;
+    background: #fff;
+    color: var(--survey-text);
+    border-color: var(--survey-border);
+    transition-property: box-shadow, border-color;
+    transition-duration: 150ms;
+    transition-timing-function: ease-in-out;
+  }
+
+  .survey_input_field::placeholder,
+  .survey_textarea_field::placeholder {
+    @apply font-medium;
+    color: var(--survey-ph);
+    opacity: 1;
+  }
+
+  .survey_input_field:focus,
+  .survey_textarea_field:focus {
+    @apply outline-none;
+    border-color: var(--survey-brand);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--survey-brand), #fff 40%);
+  }
+
+  .survey_input_field_error { @apply border-red-400; }
+
+  .survey_textarea_field { min-height: 120px; }
+
+
+  .survey_buttons_row { @apply flex items-center gap-3; }
+
+  .survey_button_primary,
+  .survey_button_secondary {
+    @apply inline-flex items-center justify-center rounded-xl font-bold cursor-pointer;
+    @apply px-5 py-2.5;
+    transition: transform .05s ease, box-shadow .15s ease, background .15s ease;
+  }
+
+  .survey_button_primary {
+    @apply text-white;
+    background: var(--survey-brand);
+  }
+  .survey_button_primary:hover { background: var(--survey-brand-hov); }
+  .survey_button_primary:active { transform: translateY(1px); }
+
+  .survey_button_secondary {
+    @apply border;
+    color: var(--survey-text);
+    background: var(--survey-bg-card);
+    border-color: var(--survey-brand);
+  }
+  .survey_button_secondary:hover { background: var(--survey-subtle); }
+
+
+  .survey_section_movies { @apply mb-4; }
+
+  .survey_radio_group { @apply rounded-2xl; }
+
+  .survey_radio_grid {
+    @apply grid gap-4;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .survey_radio_grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .survey_radio_group_error {
+    @apply rounded-2xl p-5 mb-4;
+    border: 2px solid #fca5a5;
+  }
+
+  .survey_radio_row {
+    @apply block relative;
+  }
+
+  .survey_input_radio {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .survey_radio_card {
+    @apply rounded-2xl border p-4 shadow-sm transition;
+    border-color: var(--survey-border);
+    background: #fff;
+ 
+    box-shadow: 0 4px 12px rgba(0,0,0,.04);
+  }
+
+  .survey_radio_card:hover {
+    border-color: var(--survey-brand);
+    background: var(--survey-subtle);
+  }
+
+  .survey_input_radio:focus-visible + .survey_radio_card {
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--survey-brand), #fff 40%);
+  }
+
+  .survey_input_radio:checked + .survey_radio_card {
+    border-color: var(--survey-brand);
+    background: var(--survey-subtle);
+  }
+
+  .survey_movie_title { @apply font-bold m-0; }
+
+  .survey_movie_meta {
+    @apply text-[0.95rem] mt-1;
+    color: color-mix(in oklab, var(--survey-text), #000 30%);
+  }
+}
